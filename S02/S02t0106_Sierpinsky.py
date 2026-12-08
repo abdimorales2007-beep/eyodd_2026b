@@ -6,7 +6,7 @@ rows= 8
 columns = 2 * rows - 1
 # Funcion para imprimir  matrix
 def print_matrix(input_matrix):
-  for row in matrix:
+  for row in input_matrix:
     print(list(row))
 
 
@@ -25,29 +25,27 @@ print(f"Cantidad de columnas de {len (matrix[0])}")
 
 center = columns // 2 #se hacen diviiones enteras  con doble /
 #Estableciendo el centro en 1 
-matrix[0][center]
+matrix[0][center] = 1
 print_matrix(matrix)
 #SE calcula el resto de la matrix siguiendo la logica del siperpinsky gasket
-for row in range(1,rows):
- for col in range(0,columns):
-   left_upper_cell = 0
-   right_upper_cell = 0
+for row in range(1, rows):
+  for col in range(0, columns):
+    left_upper_cell = 0
+    right_upper_cell = 0
 
-   #Si la columna donde estamos 
-   #es igual a 0
-   if col > 0:
-     left_upper_cell = matrix[row - 1][col - 1]
+    # Si la columna actual no es la primera
+    if col > 0:
+      left_upper_cell = matrix[row - 1][col - 1]
 
-    #si la columna esta un elmento antes 
-    # del borde derecho
+    # Si la columna actual no es la última
     if col < columns - 1:
-      right_upper_cell = matrix[row-1][col+1]
+      right_upper_cell = matrix[row - 1][col + 1]
 
-    #Guardo el arreglo 
+    # Guardo el arreglo
     if left_upper_cell != right_upper_cell:
-     matrix[row][col] = 1
-    else
-     matrix[row][col] = 0
+      matrix[row][col] = 1
+    else:
+      matrix[row][col] = 0
 
 print()
 print_matrix(matrix)
